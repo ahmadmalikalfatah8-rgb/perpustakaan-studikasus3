@@ -1,2 +1,2 @@
-this is main
-test coy
+print("test main.py")
+print("ini main.py")
