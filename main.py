@@ -1,2 +1,5 @@
-print("test main.py")
-print("ini main.py")
+from database import Database
+from log import Log
+from manager import Manager
+from config import DB_CONFIG
+
