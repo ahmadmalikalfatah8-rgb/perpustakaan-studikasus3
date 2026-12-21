@@ -2,59 +2,46 @@ from buku import Buku
 
 
 class Manager:
-    def __init__(self, db, log):
-        self.__db = db
+    def __init__(self, log):
+        self.__data = {}
         self.__log = log
 
     def kode_sudah_ada(self, kode: str) -> bool:
-        hasil = self.__db.fetch_one(
-            "SELECT 1 FROM buku WHERE kode_buku = %s", (kode,)
-        )
-        return hasil is not None
+        return kode in self.__data
 
     def tambah_buku(self, buku: Buku) -> bool:
-        if self.kode_sudah_ada(buku.get_kode()):
+        kode = buku.get_kode()
+        if self.kode_sudah_ada(kode):
             return False
-        hasil = self.__db.execute(
-            "INSERT INTO buku (kode_buku, judul, penulis, penerbit, tahun_terbit) "
-            "VALUES (%s, %s, %s, %s, %s)",
-            buku.to_tuple(),
-        )
-        if hasil is None:
-            return False
+        self.__data[kode] = buku
         self.__log.catat("add")
         return True
 
     def cari_buku(self, kode: str):
-        baris = self.__db.fetch_one(
-            "SELECT kode_buku, judul, penulis, penerbit, tahun_terbit "
-            "FROM buku WHERE kode_buku = %s",
-            (kode,),
-        )
         self.__log.catat("find")
-        if baris is None:
-            return None
-        return Buku.dari_baris(baris)
+        return self.__data.get(kode)
 
     def hapus_buku(self, kode: str) -> bool:
-        jumlah = self.__db.execute(
-            "DELETE FROM buku WHERE kode_buku = %s", (kode,)
-        )
-        if not jumlah:          # None (error) atau 0 (kode tidak ada)
+        if kode not in self.__data:
             return False
+        del self.__data[kode]
         self.__log.catat("delete")
         return True
 
-    def update_buku(self, kode: str, buku: Buku) -> bool:
-        if not self.kode_sudah_ada(kode):
+    def update_buku(self, kode: str, data_baru) -> bool:
+        if kode not in self.__data:
             return False
-        hasil = self.__db.execute(
-            "UPDATE buku SET judul = %s, penulis = %s, penerbit = %s, "
-            "tahun_terbit = %s WHERE kode_buku = %s",
-            buku.to_tuple()[1:] + (kode,),
-        )
-        if hasil is None:
-            return False
+        if isinstance(data_baru, Buku):
+            self.__data[kode] = data_baru
+        else:
+            _, judul_lama, penulis_lama, penerbit_lama, tahun_lama = self.__data[kode].to_tuple()
+            self.__data[kode] = Buku(
+                kode,
+                data_baru.get("judul", judul_lama),
+                data_baru.get("penulis", penulis_lama),
+                data_baru.get("penerbit", penerbit_lama),
+                data_baru.get("tahun_terbit", tahun_lama),
+            )
         self.__log.catat("update")
         return True
 
