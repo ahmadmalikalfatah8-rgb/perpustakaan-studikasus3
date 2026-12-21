@@ -1,11 +1,16 @@
 from manager import Manager
 from buku import Buku
 from log import Log
+from database import Database
+from config import DB_CONFIG
 
 class App:
     def __init__(self):
-        self.log = Log
-        self.manager = Manager(self.log)
+        self.database = Database(DB_CONFIG)
+        if not self.database.connect():
+            print("Peringatan: gagal terhubung ke database.")
+        self.log = Log(self.database)
+        self.manager = Manager(self.database, self.log)
 
     def jalankan(self):
         while True:
@@ -40,7 +45,7 @@ class App:
         judul = input("Masukkan judul buku: ").strip()
         penulis = input("Masukkan penulis buku: ").strip()
         penerbit = input("Masukkan penerbit buku: ").strip()
-        tahun_terbit = input("Masukkan tahun terbit buku: ").strip()
+        tahun_terbit = int(input("Masukkan tahun terbit buku: ").strip())
         buku = Buku(kode_buku, judul, penulis, penerbit, tahun_terbit,)
         if self.manager.tambah_buku(buku):
             print("Buku berhasil ditambahkan.")
