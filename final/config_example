@@ -1,0 +1,15 @@
+"""Contoh konfigurasi koneksi database.
+
+CARA PAKAI (di tiap PC):
+  1. Salin file ini menjadi  config.py
+  2. Isi nilai yang bertanda >>> GANTI
+  3. JANGAN commit config.py ke GitHub (sudah ada di .gitignore)
+"""
+DB_CONFIG = {
+    "host": "100.xxx.xxx.xxx",
+    "port": xxxx,
+    "user": "xxxxx",
+    "password": "xxxxxxx",
+    "database": "xxxxxxxxx",
+    "connection_timeout": 5,
+}
