@@ -44,7 +44,7 @@ class App:
         penerbit = input("Masukkan penerbit buku: ").strip()
         tahun_terbit = input("Masukkan tahun terbit buku: ").strip()
         buku = Buku(kode_buku, judul, penulis, penerbit, tahun_terbit,)
-        if self.perpustakaan.tambah_buku(buku):
+        if self.manager.tambah_buku(buku):
             print("Buku berhasil ditambahkan.")
 
     def menu_cari_buku(self):
