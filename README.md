@@ -1,5 +1,5 @@
 # Project 3 Praktikum Pemrograman Dasar
-# LibraryApp With Database
+# Program Manajemen Perpustakaan dengan Database
 
 Anggota Kelompok :
 - (K3525002) Daffa Radityatama 
