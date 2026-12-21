@@ -19,7 +19,7 @@ Fitur Program :
 
 
 Struktur File :
-- main.py           | titik awal program, membuat objek dan menjalankan aplikasi
+- main.py           | titik awal program, membuat objek, dan menjalankan aplikasi
 - app.py            | menampilkan menu dan menerima input pengguna
 - manager.py        | mengelola data buku (tambah, cari, hapus, update)
 - buku.py           | merepresentasikan data satu buku
